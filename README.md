@@ -44,6 +44,10 @@ A warm happens in two steps. First your client asks the coordinator for a job: i
 
 Monthly allowances reset on the first calendar day of the month, UTC. A job counts against the allowance when it is created; URLs skipped by the five-minute per-URL cooldown count nothing.
 
+## Which CDNs?
+
+Warming itself is a normal fetch, so it works in front of any CDN. The verification step reads the CDN's cache headers and reports `confirmed_warm` only on a genuine HIT. PopWarmer explicitly recognizes Cloudflare (`cf-cache-status`), Amazon CloudFront (`x-amz-cf-pop` and "Hit from cloudfront") and Akamai (`TCP_HIT` style `x-cache` values, with the Akamai cache pragma sent on verification fetches; Akamai verification applies where the Akamai property discloses cache status). Other CDNs that report cache status fall back to generic signals: an `x-cache` HIT or an `Age` header above zero.
+
 ## Links
 
 - [PopWarmer](https://popwarmer.com/)

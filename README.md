@@ -46,7 +46,7 @@ Monthly allowances reset on the first calendar day of the month, UTC. A job coun
 
 ## Which CDNs?
 
-Warming itself is a normal fetch, so it works in front of any CDN. The verification step reads the CDN's cache headers and reports `confirmed_warm` only on a genuine HIT. PopWarmer explicitly recognizes Cloudflare (`cf-cache-status`), Amazon CloudFront (`x-amz-cf-pop` and "Hit from cloudfront") and Akamai (`TCP_HIT` style `x-cache` values, with the Akamai cache pragma sent on verification fetches; Akamai verification applies where the Akamai property discloses cache status). Other CDNs that report cache status fall back to generic signals: an `x-cache` HIT or an `Age` header above zero.
+Warming itself is a normal fetch, so it works in front of any CDN. The verification step reads the CDN's cache headers and reports `confirmed_warm` only on a genuine HIT. PopWarmer explicitly recognizes Cloudflare (`cf-cache-status`), Amazon CloudFront (`x-amz-cf-pop` and "Hit from cloudfront"), Akamai (`TCP_HIT` style `x-cache` values, with the Akamai cache pragma sent on verification fetches; Akamai verification applies where the Akamai property discloses cache status) and Fastly (`x-served-by` with layered `x-cache` tokens, so shielded `MISS, HIT, HIT` responses confirm correctly). Other CDNs that report cache status fall back to generic signals: an `x-cache` HIT or an `Age` header above zero.
 
 ## Links
 
